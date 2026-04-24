@@ -1,0 +1,1291 @@
+[
+  {
+    "id": 1,
+    "simple": "nowadays",
+    "advanced": [
+      "in this current epoch",
+      "in this modern era",
+      "in this modern generation",
+      "in this current civilization",
+      "in this dynamic milieu",
+      "in this wired day and age"
+    ],
+    "advanced_raw": "in this current epoch; in this modern era; in this modern generation; in this current civilization; in this dynamic milieu; in this wired day and age"
+  },
+  {
+    "id": 2,
+    "simple": "undeniable",
+    "advanced": [
+      "indubitable",
+      "unquestionable",
+      "incontrovertible",
+      "irrefutable"
+    ],
+    "advanced_raw": "indubitable; unquestionable; incontrovertible; irrefutable"
+  },
+  {
+    "id": 3,
+    "simple": "unavoidable",
+    "advanced": [
+      "irrevocable",
+      "inexorable",
+      "ineluctable",
+      "inevitable"
+    ],
+    "advanced_raw": "irrevocable; inexorable; ineluctable; inevitable"
+  },
+  {
+    "id": 4,
+    "simple": "It is undeniable that",
+    "advanced": [
+      "It is an undeniable truth that",
+      "it is an indubitable truth that",
+      "it is an unquestionable truth that",
+      "it is an incontrovertible truth that",
+      "it is an irrefutable truth that"
+    ],
+    "advanced_raw": "It is an undeniable truth that; it is an indubitable truth that; it is an unquestionable truth that; it is an incontrovertible truth that; it is an irrefutable truth that"
+  },
+  {
+    "id": 5,
+    "simple": "It is unavoidable that",
+    "advanced": [
+      "It is an unavoidable truth that",
+      "it is an inexorable truth that",
+      "it is an incontrovertible truth that",
+      "it is an irrefutable truth that"
+    ],
+    "advanced_raw": "It is an unavoidable truth that; it is an inexorable truth that; it is an incontrovertible truth that; it is an irrefutable truth that"
+  },
+  {
+    "id": 6,
+    "simple": "It is considered that",
+    "advanced": [
+      "It is deemed that",
+      "This is crystal clear that",
+      "This clearly illustrates that"
+    ],
+    "advanced_raw": "It is deemed that; This is crystal clear that; This clearly illustrates that"
+  },
+  {
+    "id": 7,
+    "simple": "This clearly shows that",
+    "advanced": [
+      "This obviously manifests that",
+      "This evidently manifests that",
+      "This obviously demonstrates that",
+      "This evidently demonstrates that"
+    ],
+    "advanced_raw": "This obviously manifests that; This evidently manifests that; This obviously demonstrates that; This evidently demonstrates that"
+  },
+  {
+    "id": 8,
+    "simple": "however",
+    "advanced": [
+      "that being said, nevertheless, nonetheless"
+    ],
+    "advanced_raw": "that being said, nevertheless, nonetheless"
+  },
+  {
+    "id": 9,
+    "simple": "therefore",
+    "advanced": [
+      "hence",
+      "thus"
+    ],
+    "advanced_raw": "hence; thus"
+  },
+  {
+    "id": 10,
+    "simple": "as a result",
+    "advanced": [
+      "as a consequence",
+      "consequently"
+    ],
+    "advanced_raw": "as a consequence; consequently"
+  },
+  {
+    "id": 11,
+    "simple": "basically",
+    "advanced": [
+      "in essence",
+      "fundamentally"
+    ],
+    "advanced_raw": "in essence; fundamentally"
+  },
+  {
+    "id": 12,
+    "simple": "In contrast",
+    "advanced": [
+      "On the contrary",
+      "Contrarily",
+      "On the other hand"
+    ],
+    "advanced_raw": "On the contrary; Contrarily; On the other hand"
+  },
+  {
+    "id": 13,
+    "simple": "for example",
+    "advanced": [
+      "for instance",
+      "to further illustrate this",
+      "to further elucidate this"
+    ],
+    "advanced_raw": "for instance; to further illustrate this; to further elucidate this"
+  },
+  {
+    "id": 14,
+    "simple": "most of the time",
+    "advanced": [
+      "more often than not"
+    ],
+    "advanced_raw": "more often than not"
+  },
+  {
+    "id": 15,
+    "simple": "because of",
+    "advanced": [
+      "due to",
+      "owing to"
+    ],
+    "advanced_raw": "due to; owing to"
+  },
+  {
+    "id": 16,
+    "simple": "in my opinion",
+    "advanced": [
+      "personally",
+      "in my point of view",
+      "in my perspective"
+    ],
+    "advanced_raw": "personally; in my point of view; in my perspective"
+  },
+  {
+    "id": 17,
+    "simple": "at the same time",
+    "advanced": [
+      "simultaneously"
+    ],
+    "advanced_raw": "simultaneously"
+  },
+  {
+    "id": 18,
+    "simple": "in the long run",
+    "advanced": [
+      "gradually"
+    ],
+    "advanced_raw": "gradually"
+  },
+  {
+    "id": 19,
+    "simple": "In addition",
+    "advanced": [
+      "Additionally",
+      "Furthermore",
+      "Moreover",
+      "Besides",
+      "Besides that"
+    ],
+    "advanced_raw": "Additionally; Furthermore; Moreover; Besides; Besides that"
+  },
+  {
+    "id": 20,
+    "simple": "I agree that",
+    "advanced": [
+      "I agree to a large extent that",
+      "It is not wrong to say that",
+      "I firmly agree that",
+      "I strongly agree that"
+    ],
+    "advanced_raw": "I agree to a large extent that; It is not wrong to say that; I firmly agree that; I strongly agree that"
+  },
+  {
+    "id": 21,
+    "simple": "I disagree that",
+    "advanced": [
+      "I beg to differ that"
+    ],
+    "advanced_raw": "I beg to differ that"
+  },
+  {
+    "id": 22,
+    "simple": "In conclusion",
+    "advanced": [
+      "To put it succinctly",
+      "To put it in a nutshell",
+      "All in all",
+      "To wrap it up",
+      "To sum it up",
+      "To put it simply"
+    ],
+    "advanced_raw": "To put it succinctly; To put it in a nutshell; All in all; To wrap it up; To sum it up; To put it simply"
+  },
+  {
+    "id": 23,
+    "simple": "very important",
+    "advanced": [
+      "imperative",
+      "paramount",
+      "crucial",
+      "vital",
+      "of paramount importance"
+    ],
+    "advanced_raw": "imperative; paramount; crucial; vital; of paramount importance"
+  },
+  {
+    "id": 24,
+    "simple": "part and parcel",
+    "advanced": [
+      "the heart of",
+      "the crux of",
+      "the cardinal component of",
+      "the fundamental component of"
+    ],
+    "advanced_raw": "the heart of; the crux of; the cardinal component of; the fundamental component of"
+  },
+  {
+    "id": 25,
+    "simple": "cause (v)",
+    "advanced": [
+      "bring about",
+      "engender",
+      "lead to",
+      "result in"
+    ],
+    "advanced_raw": "bring about; engender; lead to; result in"
+  },
+  {
+    "id": 26,
+    "simple": "big changes",
+    "advanced": [
+      "radical changes",
+      "tremendous changes"
+    ],
+    "advanced_raw": "radical changes; tremendous changes"
+  },
+  {
+    "id": 27,
+    "simple": "many people",
+    "advanced": [
+      "individuals",
+      "the general public",
+      "the general populace",
+      "people from all walks of life",
+      "people of all demographics"
+    ],
+    "advanced_raw": "individuals; the general public; the general populace; people from all walks of life; people of all demographics"
+  },
+  {
+    "id": 28,
+    "simple": "main reason",
+    "advanced": [
+      "major cause",
+      "major rationale",
+      "contributing factor"
+    ],
+    "advanced_raw": "major cause; major rationale; contributing factor"
+  },
+  {
+    "id": 29,
+    "simple": "advanced technology",
+    "advanced": [
+      "technological advancement",
+      "technological evolution",
+      "cutting-edge modern technology",
+      "technological breakthrough"
+    ],
+    "advanced_raw": "technological advancement; technological evolution; cutting-edge modern technology; technological breakthrough"
+  },
+  {
+    "id": 30,
+    "simple": "convenient (adj)",
+    "advanced": [
+      "hassle-free"
+    ],
+    "advanced_raw": "hassle-free"
+  },
+  {
+    "id": 31,
+    "simple": "a debatable issue",
+    "advanced": [
+      "a cause célèbre",
+      "a contentious issue",
+      "a contestable issue",
+      "a controversial issue"
+    ],
+    "advanced_raw": "a cause célèbre; a contentious issue; a contestable issue; a controversial issue"
+  },
+  {
+    "id": 32,
+    "simple": "problem (n)",
+    "advanced": [
+      "conundrum",
+      "a knotty problem",
+      "a major problem"
+    ],
+    "advanced_raw": "conundrum; a knotty problem; a major problem"
+  },
+  {
+    "id": 33,
+    "simple": "increase a lot (v)",
+    "advanced": [
+      "proliferate",
+      "increase dramatically",
+      "increase tremendously",
+      "increase drastically"
+    ],
+    "advanced_raw": "proliferate; increase dramatically; increase tremendously; increase drastically"
+  },
+  {
+    "id": 34,
+    "simple": "decrease a lot (v)",
+    "advanced": [
+      "reduce tremendously",
+      "decline drastically",
+      "diminish dramatically"
+    ],
+    "advanced_raw": "reduce tremendously; decline drastically; diminish dramatically"
+  },
+  {
+    "id": 35,
+    "simple": "many different products",
+    "advanced": [
+      "various products",
+      "a wide variety of products",
+      "a diverse range of products",
+      "multifarious products"
+    ],
+    "advanced_raw": "various products; a wide variety of products; a diverse range of products; multifarious products"
+  },
+  {
+    "id": 36,
+    "simple": "It can save money.",
+    "advanced": [
+      "It is an economically viable option."
+    ],
+    "advanced_raw": "It is an economically viable option."
+  },
+  {
+    "id": 37,
+    "simple": "economic recession",
+    "advanced": [
+      "economic downturn",
+      "economic slump",
+      "economic stagnation and decline",
+      "economic upheaval"
+    ],
+    "advanced_raw": "economic downturn; economic slump; economic stagnation and decline; economic upheaval"
+  },
+  {
+    "id": 38,
+    "simple": "way",
+    "advanced": [
+      "means",
+      "measure",
+      "method",
+      "approach"
+    ],
+    "advanced_raw": "means; measure; method; approach"
+  },
+  {
+    "id": 39,
+    "simple": "many",
+    "advanced": [
+      "a multitude of",
+      "a myriad of",
+      "countless",
+      "numerous"
+    ],
+    "advanced_raw": "a multitude of; a myriad of; countless; numerous"
+  },
+  {
+    "id": 40,
+    "simple": "a lot of",
+    "advanced": [
+      "a slew of"
+    ],
+    "advanced_raw": "a slew of"
+  },
+  {
+    "id": 41,
+    "simple": "the occurrence of cyberbullying",
+    "advanced": [
+      "the perpetuation of cyberbullying",
+      "the predominance of cyberbullying",
+      "the prevalence of cyberbullying",
+      "the proliferation of cyberbullying"
+    ],
+    "advanced_raw": "the perpetuation of cyberbullying; the predominance of cyberbullying; the prevalence of cyberbullying; the proliferation of cyberbullying"
+  },
+  {
+    "id": 42,
+    "simple": "cheat (v)",
+    "advanced": [
+      "deceive",
+      "hoodwink",
+      "dupe"
+    ],
+    "advanced_raw": "deceive; hoodwink; dupe"
+  },
+  {
+    "id": 43,
+    "simple": "careful (adj)",
+    "advanced": [
+      "cautious",
+      "circumspect",
+      "mindful"
+    ],
+    "advanced_raw": "cautious; circumspect; mindful"
+  },
+  {
+    "id": 44,
+    "simple": "enough",
+    "advanced": [
+      "sufficient"
+    ],
+    "advanced_raw": "sufficient"
+  },
+  {
+    "id": 45,
+    "simple": "not enough",
+    "advanced": [
+      "insufficient"
+    ],
+    "advanced_raw": "insufficient"
+  },
+  {
+    "id": 46,
+    "simple": "very busy lifestyle",
+    "advanced": [
+      "the hustle and bustle of the city",
+      "packed work schedule",
+      "the hectic pace of city life"
+    ],
+    "advanced_raw": "the hustle and bustle of the city; packed work schedule; the hectic pace of city life"
+  },
+  {
+    "id": 47,
+    "simple": "negative effects",
+    "advanced": [
+      "adverse effects",
+      "serious consequences",
+      "dire repercussions",
+      "catastrophic repercussions",
+      "disastrous repercussions"
+    ],
+    "advanced_raw": "adverse effects; serious consequences; dire repercussions; catastrophic repercussions; disastrous repercussions"
+  },
+  {
+    "id": 48,
+    "simple": "come at the cost of",
+    "advanced": [
+      "come at the price of",
+      "come at the expense of"
+    ],
+    "advanced_raw": "come at the price of; come at the expense of"
+  },
+  {
+    "id": 49,
+    "simple": "common",
+    "advanced": [
+      "prevalent",
+      "prevailing"
+    ],
+    "advanced_raw": "prevalent; prevailing"
+  },
+  {
+    "id": 50,
+    "simple": "impressionable teenagers",
+    "advanced": [
+      "pliable youngsters",
+      "pliable adolescents",
+      "susceptible youngsters",
+      "susceptible adolescents"
+    ],
+    "advanced_raw": "pliable youngsters; pliable adolescents; susceptible youngsters; susceptible adolescents"
+  },
+  {
+    "id": 51,
+    "simple": "phenomenon",
+    "advanced": [
+      "circumstance",
+      "situation"
+    ],
+    "advanced_raw": "circumstance; situation"
+  },
+  {
+    "id": 52,
+    "simple": "harmful",
+    "advanced": [
+      "insidious",
+      "pernicious",
+      "deleterious",
+      "inimical",
+      "detrimental"
+    ],
+    "advanced_raw": "insidious; pernicious; deleterious; inimical; detrimental"
+  },
+  {
+    "id": 53,
+    "simple": "ruinous",
+    "advanced": [
+      "destructive",
+      "catastrophic",
+      "disastrous"
+    ],
+    "advanced_raw": "destructive; catastrophic; disastrous"
+  },
+  {
+    "id": 54,
+    "simple": "disaster",
+    "advanced": [
+      "catastrophe"
+    ],
+    "advanced_raw": "catastrophe"
+  },
+  {
+    "id": 55,
+    "simple": "no money",
+    "advanced": [
+      "a lack of financial stability",
+      "financial instability"
+    ],
+    "advanced_raw": "a lack of financial stability; financial instability"
+  },
+  {
+    "id": 56,
+    "simple": "a poor result",
+    "advanced": [
+      "poor academic performance"
+    ],
+    "advanced_raw": "poor academic performance"
+  },
+  {
+    "id": 57,
+    "simple": "a good result",
+    "advanced": [
+      "academic excellence"
+    ],
+    "advanced_raw": "academic excellence"
+  },
+  {
+    "id": 58,
+    "simple": "material wealth",
+    "advanced": [
+      "worldly affluence"
+    ],
+    "advanced_raw": "worldly affluence"
+  },
+  {
+    "id": 59,
+    "simple": "fame",
+    "advanced": [
+      "prestige"
+    ],
+    "advanced_raw": "prestige"
+  },
+  {
+    "id": 60,
+    "simple": "famous",
+    "advanced": [
+      "renowned"
+    ],
+    "advanced_raw": "renowned"
+  },
+  {
+    "id": 61,
+    "simple": "glamorous lifestyle",
+    "advanced": [
+      "idyllic lifestyle",
+      "luxurious lifestyle"
+    ],
+    "advanced_raw": "idyllic lifestyle; luxurious lifestyle"
+  },
+  {
+    "id": 62,
+    "simple": "friends",
+    "advanced": [
+      "peers",
+      "acquaintances"
+    ],
+    "advanced_raw": "peers; acquaintances"
+  },
+  {
+    "id": 63,
+    "simple": "He likes to play online games.",
+    "advanced": [
+      "He is obsessed with online games.",
+      "He is addicted to online games.",
+      "He immerses himself in online games.",
+      "He has obsession with online games.",
+      "He has addiction to online games."
+    ],
+    "advanced_raw": "He is obsessed with online games.; He is addicted to online games.; He immerses himself in online games.; He has obsession with online games.; He has addiction to online games."
+  },
+  {
+    "id": 64,
+    "simple": "plight",
+    "advanced": [
+      "mire",
+      "predicament"
+    ],
+    "advanced_raw": "mire; predicament"
+  },
+  {
+    "id": 65,
+    "simple": "become bad",
+    "advanced": [
+      "deteriorate"
+    ],
+    "advanced_raw": "deteriorate"
+  },
+  {
+    "id": 66,
+    "simple": "hardworking",
+    "advanced": [
+      "diligent"
+    ],
+    "advanced_raw": "diligent"
+  },
+  {
+    "id": 67,
+    "simple": "work hard",
+    "advanced": [
+      "work diligently"
+    ],
+    "advanced_raw": "work diligently"
+  },
+  {
+    "id": 68,
+    "simple": "We can learn a lot of knowledge.",
+    "advanced": [
+      "We can broaden our horizons.",
+      "We can broaden our insights.",
+      "We can broaden our perspectives.",
+      "We can widen our horizons.",
+      "We can widen our insights.",
+      "We can widen our perspectives."
+    ],
+    "advanced_raw": "We can broaden our horizons.; We can broaden our insights.; We can broaden our perspectives.; We can widen our horizons.; We can widen our insights.; We can widen our perspectives."
+  },
+  {
+    "id": 69,
+    "simple": "We fully use technology.",
+    "advanced": [
+      "We utilize technology to the fullest.",
+      "We utilize technology to the maximum."
+    ],
+    "advanced_raw": "We utilize technology to the fullest.; We utilize technology to the maximum."
+  },
+  {
+    "id": 70,
+    "simple": "play an important role",
+    "advanced": [
+      "play a pivotal role"
+    ],
+    "advanced_raw": "play a pivotal role"
+  },
+  {
+    "id": 71,
+    "simple": "parental pampering",
+    "advanced": [
+      "parental spoiling",
+      "parental coddling"
+    ],
+    "advanced_raw": "parental spoiling; parental coddling"
+  },
+  {
+    "id": 72,
+    "simple": "greed",
+    "advanced": [
+      "avarice"
+    ],
+    "advanced_raw": "avarice"
+  },
+  {
+    "id": 73,
+    "simple": "greedy",
+    "advanced": [
+      "avaricious"
+    ],
+    "advanced_raw": "avaricious"
+  },
+  {
+    "id": 74,
+    "simple": "basic necessities",
+    "advanced": [
+      "groceries",
+      "basic commodities"
+    ],
+    "advanced_raw": "groceries; basic commodities"
+  },
+  {
+    "id": 75,
+    "simple": "Social media has influenced our lives.",
+    "advanced": [
+      "Social media has upended our lives.",
+      "Social media has entrenched into our lives.",
+      "Social media has infiltrated into our lives.",
+      "Social media has taken over our lives at an unprecedented scale.",
+      "Social media has taken over our lives at an alarming rate."
+    ],
+    "advanced_raw": "Social media has upended our lives.; Social media has entrenched into our lives.; Social media has infiltrated into our lives.; Social media has taken over our lives at an unprecedented scale.; Social media has taken over our lives at an alarming rate."
+  },
+  {
+    "id": 76,
+    "simple": "aspect",
+    "advanced": [
+      "facet"
+    ],
+    "advanced_raw": "facet"
+  },
+  {
+    "id": 77,
+    "simple": "online world",
+    "advanced": [
+      "virtual world"
+    ],
+    "advanced_raw": "virtual world"
+  },
+  {
+    "id": 78,
+    "simple": "correct",
+    "advanced": [
+      "rectify"
+    ],
+    "advanced_raw": "rectify"
+  },
+  {
+    "id": 79,
+    "simple": "troll",
+    "advanced": [
+      "perpetrator"
+    ],
+    "advanced_raw": "perpetrator"
+  },
+  {
+    "id": 80,
+    "simple": "to know right from wrong",
+    "advanced": [
+      "to separate fact from fiction"
+    ],
+    "advanced_raw": "to separate fact from fiction"
+  },
+  {
+    "id": 81,
+    "simple": "We must teach the children moral values",
+    "advanced": [
+      "We must inculcate moral values in the children.",
+      "We must instill moral values in the children.",
+      "We must indoctrinate moral values in the children."
+    ],
+    "advanced_raw": "We must inculcate moral values in the children.; We must instill moral values in the children.; We must indoctrinate moral values in the children."
+  },
+  {
+    "id": 82,
+    "simple": "to prevent",
+    "advanced": [
+      "to nip it in the bud",
+      "to keep it at bay",
+      "to avert"
+    ],
+    "advanced_raw": "to nip it in the bud; to keep it at bay; to avert"
+  },
+  {
+    "id": 83,
+    "simple": "unmotivated",
+    "advanced": [
+      "apathetic"
+    ],
+    "advanced_raw": "apathetic"
+  },
+  {
+    "id": 84,
+    "simple": "relieve your stress",
+    "advanced": [
+      "alleviate your stress",
+      "assuage your stress",
+      "mitigate your stress",
+      "ease your stress"
+    ],
+    "advanced_raw": "alleviate your stress; assuage your stress; mitigate your stress; ease your stress"
+  },
+  {
+    "id": 85,
+    "simple": "improve",
+    "advanced": [
+      "enhance",
+      "strengthen",
+      "hone",
+      "boost",
+      "facilitate"
+    ],
+    "advanced_raw": "enhance; strengthen; hone; boost; facilitate"
+  },
+  {
+    "id": 86,
+    "simple": "determination",
+    "advanced": [
+      "fortitude",
+      "perseverance"
+    ],
+    "advanced_raw": "fortitude; perseverance"
+  },
+  {
+    "id": 87,
+    "simple": "negative comments",
+    "advanced": [
+      "baleful and spiteful comments",
+      "critical and harsh remarks"
+    ],
+    "advanced_raw": "baleful and spiteful comments; critical and harsh remarks"
+  },
+  {
+    "id": 88,
+    "simple": "wrong",
+    "advanced": [
+      "erroneous",
+      "fallacious",
+      "spurious",
+      "unfounded"
+    ],
+    "advanced_raw": "erroneous; fallacious; spurious; unfounded"
+  },
+  {
+    "id": 89,
+    "simple": "mock (v)",
+    "advanced": [
+      "ridicule",
+      "deride"
+    ],
+    "advanced_raw": "ridicule; deride"
+  },
+  {
+    "id": 90,
+    "simple": "ridicule (n)",
+    "advanced": [
+      "derision (n)"
+    ],
+    "advanced_raw": "derision (n)"
+  },
+  {
+    "id": 91,
+    "simple": "control, limit",
+    "advanced": [
+      "curb",
+      "restrain"
+    ],
+    "advanced_raw": "curb; restrain"
+  },
+  {
+    "id": 92,
+    "simple": "wisely",
+    "advanced": [
+      "judiciously"
+    ],
+    "advanced_raw": "judiciously"
+  },
+  {
+    "id": 93,
+    "simple": "criticize",
+    "advanced": [
+      "call out on",
+      "condemn"
+    ],
+    "advanced_raw": "call out on; condemn"
+  },
+  {
+    "id": 94,
+    "simple": "understand",
+    "advanced": [
+      "comprehend"
+    ],
+    "advanced_raw": "comprehend"
+  },
+  {
+    "id": 95,
+    "simple": "dishonest seller",
+    "advanced": [
+      "unscrupulous retailer"
+    ],
+    "advanced_raw": "unscrupulous retailer"
+  },
+  {
+    "id": 96,
+    "simple": "try hard to",
+    "advanced": [
+      "strive to",
+      "endeavor to"
+    ],
+    "advanced_raw": "strive to; endeavor to"
+  },
+  {
+    "id": 97,
+    "simple": "continuously",
+    "advanced": [
+      "ceaselessly",
+      "constantly",
+      "profusely"
+    ],
+    "advanced_raw": "ceaselessly; constantly; profusely"
+  },
+  {
+    "id": 98,
+    "simple": "a butterfly effect",
+    "advanced": [
+      "a snowball effect",
+      "a knock-on effect"
+    ],
+    "advanced_raw": "a snowball effect; a knock-on effect"
+  },
+  {
+    "id": 99,
+    "simple": "We can use handphone wisely.",
+    "advanced": [
+      "We can embrace handphone in its entirety and reap its benefits to the fullest.",
+      "We can embrace handphone for its initial purpose",
+      "while being wary of its side effects."
+    ],
+    "advanced_raw": "We can embrace handphone in its entirety and reap its benefits to the fullest.; We can embrace handphone for its initial purpose; while being wary of its side effects."
+  },
+  {
+    "id": 100,
+    "simple": "Although we tried hard, we still lost the game.",
+    "advanced": [
+      "In spite of trying hard",
+      "we still lost the game.",
+      "Despite trying hard",
+      "we still lost the game."
+    ],
+    "advanced_raw": "In spite of trying hard; we still lost the game.; Despite trying hard; we still lost the game."
+  },
+  {
+    "id": 101,
+    "simple": "proof",
+    "advanced": [
+      "evidence",
+      "testament"
+    ],
+    "advanced_raw": "evidence; testament"
+  },
+  {
+    "id": 102,
+    "simple": "family relationships",
+    "advanced": [
+      "family ties",
+      "family bonds",
+      "family connections"
+    ],
+    "advanced_raw": "family ties; family bonds; family connections"
+  },
+  {
+    "id": 103,
+    "simple": "Youngsters will play online games until the late night.",
+    "advanced": [
+      "Youngsters tend to play online games until the wee hours.",
+      "Youngsters have the tendency to play online games until the wee hours.",
+      "Youngsters are prone to play online games until the wee hours.",
+      "Youngsters are inclined to play online games until the wee hours."
+    ],
+    "advanced_raw": "Youngsters tend to play online games until the wee hours.; Youngsters have the tendency to play online games until the wee hours.; Youngsters are prone to play online games until the wee hours.; Youngsters are inclined to play online games until the wee hours."
+  },
+  {
+    "id": 104,
+    "simple": "face-to-face interaction",
+    "advanced": [
+      "actual social interaction",
+      "physical communication"
+    ],
+    "advanced_raw": "actual social interaction; physical communication"
+  },
+  {
+    "id": 105,
+    "simple": "conflict",
+    "advanced": [
+      "dispute"
+    ],
+    "advanced_raw": "dispute"
+  },
+  {
+    "id": 106,
+    "simple": "limitations",
+    "advanced": [
+      "boundaries"
+    ],
+    "advanced_raw": "boundaries"
+  },
+  {
+    "id": 107,
+    "simple": "a bad situation",
+    "advanced": [
+      "an irredeemable and reprehensible circumstance"
+    ],
+    "advanced_raw": "an irredeemable and reprehensible circumstance"
+  },
+  {
+    "id": 108,
+    "simple": "Nowadays, technology is getting more advanced and advanced.",
+    "advanced": [
+      "The unstoppable tidal wave of technological advancement has brought irrevocable changes to the lives of mankind either in workplace or in leisure.",
+      "The current epoch is marked by inexorable progress in various fields",
+      "notably science and technology."
+    ],
+    "advanced_raw": "The unstoppable tidal wave of technological advancement has brought irrevocable changes to the lives of mankind either in workplace or in leisure.; The current epoch is marked by inexorable progress in various fields; notably science and technology."
+  },
+  {
+    "id": 109,
+    "simple": "Tiktok is very popular.",
+    "advanced": [
+      "Tiktok is in vogue.",
+      "Tiktok is trendy.",
+      "Tiktok is fashionable."
+    ],
+    "advanced_raw": "Tiktok is in vogue.; Tiktok is trendy.; Tiktok is fashionable."
+  },
+  {
+    "id": 110,
+    "simple": "novel (adj)",
+    "advanced": [
+      "newfangled"
+    ],
+    "advanced_raw": "newfangled"
+  },
+  {
+    "id": 111,
+    "simple": "fashion (n)",
+    "advanced": [
+      "trend",
+      "fad",
+      "craze"
+    ],
+    "advanced_raw": "trend; fad; craze"
+  },
+  {
+    "id": 112,
+    "simple": "in our society",
+    "advanced": [
+      "in the rat race",
+      "in dog-eat-dog world",
+      "in this mercenary society."
+    ],
+    "advanced_raw": "in the rat race; in dog-eat-dog world; in this mercenary society."
+  },
+  {
+    "id": 113,
+    "simple": "It will affect our family relationships.",
+    "advanced": [
+      "It will bring about the deterioration of family ties.",
+      "It will bring about the exacerbation of family ties.",
+      "It will lead to estrangement among family members.",
+      "It will lead to alienation among family members.",
+      "It will estrange family bonds.",
+      "It will alienate family bonds."
+    ],
+    "advanced_raw": "It will bring about the deterioration of family ties.; It will bring about the exacerbation of family ties.; It will lead to estrangement among family members.; It will lead to alienation among family members.; It will estrange family bonds.; It will alienate family bonds."
+  },
+  {
+    "id": 114,
+    "simple": "around the world",
+    "advanced": [
+      "across the globe",
+      "worldwide"
+    ],
+    "advanced_raw": "across the globe; worldwide"
+  },
+  {
+    "id": 115,
+    "simple": "bad behaviour",
+    "advanced": [
+      "mischief",
+      "delinquency",
+      "delinquent behaviour"
+    ],
+    "advanced_raw": "mischief; delinquency; delinquent behaviour"
+  },
+  {
+    "id": 116,
+    "simple": "good behaviour",
+    "advanced": [
+      "decency"
+    ],
+    "advanced_raw": "decency"
+  },
+  {
+    "id": 117,
+    "simple": "cultivate",
+    "advanced": [
+      "nurture",
+      "foster"
+    ],
+    "advanced_raw": "nurture; foster"
+  },
+  {
+    "id": 118,
+    "simple": "proper",
+    "advanced": [
+      "appropriate"
+    ],
+    "advanced_raw": "appropriate"
+  },
+  {
+    "id": 119,
+    "simple": "improper",
+    "advanced": [
+      "inappropriate"
+    ],
+    "advanced_raw": "inappropriate"
+  },
+  {
+    "id": 120,
+    "simple": "disobey laws",
+    "advanced": [
+      "flout laws"
+    ],
+    "advanced_raw": "flout laws"
+  },
+  {
+    "id": 121,
+    "simple": "follow rules and regulations",
+    "advanced": [
+      "obey rules and regulations"
+    ],
+    "advanced_raw": "obey rules and regulations"
+  },
+  {
+    "id": 122,
+    "simple": "Youngsters like to smoke.",
+    "advanced": [
+      "Youngsters tend to practise underage smoking."
+    ],
+    "advanced_raw": "Youngsters tend to practise underage smoking."
+  },
+  {
+    "id": 123,
+    "simple": "a big city",
+    "advanced": [
+      "a bustling metropolis"
+    ],
+    "advanced_raw": "a bustling metropolis"
+  },
+  {
+    "id": 124,
+    "simple": "They feel relaxed.",
+    "advanced": [
+      "They feel invigorated.",
+      "They feel rejuvenated."
+    ],
+    "advanced_raw": "They feel invigorated.; They feel rejuvenated."
+  },
+  {
+    "id": 125,
+    "simple": "attractive",
+    "advanced": [
+      "appealing",
+      "enticing",
+      "tempting"
+    ],
+    "advanced_raw": "appealing; enticing; tempting"
+  },
+  {
+    "id": 126,
+    "simple": "entice",
+    "advanced": [
+      "tempt"
+    ],
+    "advanced_raw": "tempt"
+  },
+  {
+    "id": 127,
+    "simple": "It is a waste of money.",
+    "advanced": [
+      "It is a superfluous extravagance."
+    ],
+    "advanced_raw": "It is a superfluous extravagance."
+  },
+  {
+    "id": 128,
+    "simple": "unnecessary",
+    "advanced": [
+      "superfluous"
+    ],
+    "advanced_raw": "superfluous"
+  },
+  {
+    "id": 129,
+    "simple": "wasteful",
+    "advanced": [
+      "extravagant"
+    ],
+    "advanced_raw": "extravagant"
+  },
+  {
+    "id": 130,
+    "simple": "advantages and disadvantages",
+    "advanced": [
+      "pros and cons"
+    ],
+    "advanced_raw": "pros and cons"
+  },
+  {
+    "id": 131,
+    "simple": "social skills",
+    "advanced": [
+      "sociability",
+      "social expertise"
+    ],
+    "advanced_raw": "sociability; social expertise"
+  },
+  {
+    "id": 132,
+    "simple": "benefit",
+    "advanced": [
+      "perk",
+      "advantage"
+    ],
+    "advanced_raw": "perk; advantage"
+  },
+  {
+    "id": 133,
+    "simple": "without further ado",
+    "advanced": [
+      "without further delay"
+    ],
+    "advanced_raw": "without further delay"
+  },
+  {
+    "id": 134,
+    "simple": "to monitor students",
+    "advanced": [
+      "to keep close tabs on students",
+      "to keep a lookout for students"
+    ],
+    "advanced_raw": "to keep close tabs on students; to keep a lookout for students"
+  },
+  {
+    "id": 135,
+    "simple": "to prevent them from becoming bad",
+    "advanced": [
+      "to prevent them from being led astray",
+      "to prevent delinquency",
+      "to prevent delinquent behaviour"
+    ],
+    "advanced_raw": "to prevent them from being led astray; to prevent delinquency; to prevent delinquent behaviour"
+  },
+  {
+    "id": 136,
+    "simple": "very competitive education system",
+    "advanced": [
+      "intensely competitive education system",
+      "‘pressure cooker’ education system"
+    ],
+    "advanced_raw": "intensely competitive education system; ‘pressure cooker’ education system"
+  },
+  {
+    "id": 137,
+    "simple": "to learn better",
+    "advanced": [
+      "to have holistic learning"
+    ],
+    "advanced_raw": "to have holistic learning"
+  }
+]

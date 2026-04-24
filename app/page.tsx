@@ -1,65 +1,121 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { getOrCreateStudent, IS_MOCK_MODE } from '@/lib/supabase';
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [name, setName] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('student_name');
+    if (saved) setName(saved);
+  }, []);
+
+  async function handleStart() {
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setError('Please enter your name');
+      return;
+    }
+    setLoading(true);
+    setError('');
+    try {
+      const student = await getOrCreateStudent(trimmed);
+      localStorage.setItem('student_id', student.id);
+      localStorage.setItem('student_name', student.name);
+      router.push('/home');
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Login failed';
+      setError(`Login failed: ${msg}`);
+      setLoading(false);
+    }
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="flex min-h-screen items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 30, scale: 0.9 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8"
+      >
+        <div className="text-center mb-8">
+          <motion.div
+            animate={{ rotate: [0, -10, 10, -10, 0] }}
+            transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+            className="text-6xl mb-3"
+          >
+            🌸
+          </motion.div>
+          <h1 className="text-3xl font-black bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent">
+            Senior 3 Vocab Game
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="text-sm text-pink-600 mt-2">Yi Er Shan Tuition · Daily Check-in 🏆</p>
+        </div>
+
+        <div className="bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-4 mb-6">
+          <h2 className="font-bold text-pink-900 mb-2">🎮 How to play</h2>
+          <ul className="text-sm text-pink-800 space-y-1">
+            <li>✨ Practice 137 advanced essay words</li>
+            <li>🎯 5 question types: MCQ / Fill / Match / Spell</li>
+            <li>⚡ Speed bonus — answer fast, earn more XP</li>
+            <li>🔥 Daily check-in +20 XP, 1st of day +100 XP</li>
+            <li>👑 Level up, earn titles, top yearly leaderboard</li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <label className="block text-sm font-bold text-gray-700">
+            Enter your name to start:
+          </label>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleStart()}
+            placeholder="e.g. John Tan"
+            maxLength={20}
+            className="w-full px-4 py-3 rounded-2xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none text-lg text-gray-800"
+            disabled={loading}
+          />
+
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="text-red-500 text-sm bg-red-50 rounded-lg p-2"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              {error}
+            </motion.div>
+          )}
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleStart}
+            disabled={loading}
+            className="w-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold py-4 rounded-2xl shadow-lg disabled:opacity-50"
+          >
+            {loading ? 'Loading...' : '🚀 Start Game'}
+          </motion.button>
+
+          <p className="text-xs text-gray-400 text-center">
+            First time auto-registers · Same name to continue next time
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        {IS_MOCK_MODE && (
+          <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
+            <div className="font-bold mb-1">🧪 Local Demo Mode</div>
+            <div>Data is only saved on this browser. Set up Supabase to enable cross-student leaderboards.</div>
+          </div>
+        )}
+      </motion.div>
+    </main>
   );
 }
