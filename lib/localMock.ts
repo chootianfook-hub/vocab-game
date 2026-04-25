@@ -427,6 +427,56 @@ export const mockStorage = {
       .sort((a, b) => b.played_at.localeCompare(a.played_at))
       .slice(0, limit);
   },
+
+  async adminGetMonthlyLeaderboard(yearMonth: string) {
+    const students = read<Student[]>(KEY_STUDENTS, []);
+    const sessions = read<Array<{
+      student_id: string; xp_earned: number; questions_count: number;
+      correct_count: number; duration_seconds: number; played_at: string;
+    }>>(KEY_SESSIONS, []);
+
+    const startDate = `${yearMonth}-01`;
+    const [y, m] = yearMonth.split('-').map(Number);
+    const nextY = m === 12 ? y + 1 : y;
+    const nextM = m === 12 ? 1 : m + 1;
+    const endDate = `${nextY}-${String(nextM).padStart(2, '0')}-01`;
+
+    return students
+      .map((s) => {
+        const monthSessions = sessions.filter((sess) => {
+          if (sess.student_id !== s.id) return false;
+          const date = sess.played_at.slice(0, 10);
+          return date >= startDate && date < endDate;
+        });
+        const monthly_xp = monthSessions.reduce((sum, x) => sum + (x.xp_earned || 0), 0);
+        const monthly_questions = monthSessions.reduce((sum, x) => sum + (x.questions_count || 0), 0);
+        const monthly_correct = monthSessions.reduce((sum, x) => sum + (x.correct_count || 0), 0);
+        const monthly_time = monthSessions.reduce((sum, x) => sum + (x.duration_seconds || 0), 0);
+        return {
+          id: s.id,
+          name: s.name,
+          avatar_emoji: s.avatar_emoji,
+          title: s.title,
+          total_xp: s.total_xp,
+          monthly_xp,
+          monthly_questions,
+          monthly_correct,
+          monthly_time,
+          monthly_games: monthSessions.length,
+          monthly_accuracy: monthly_questions > 0
+            ? Math.round((monthly_correct / monthly_questions) * 1000) / 10
+            : null,
+          monthly_avg_speed: monthly_questions > 0
+            ? Math.round((monthly_time / monthly_questions) * 10) / 10
+            : null,
+        };
+      })
+      .filter((r) => r.monthly_xp > 0)
+      .sort((a, b) => {
+        if (b.monthly_xp !== a.monthly_xp) return b.monthly_xp - a.monthly_xp;
+        return a.monthly_time - b.monthly_time;
+      });
+  },
 };
 
 export const IS_MOCK_MODE = !process.env.NEXT_PUBLIC_SUPABASE_URL ||

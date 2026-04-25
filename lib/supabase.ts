@@ -357,3 +357,90 @@ export async function adminGetStudentRecentSessions(studentId: string, limit = 2
 
   return data || [];
 }
+
+// ============================================
+// Monthly leaderboard (any past or current month)
+// ============================================
+export interface MonthlyLeaderboardRow {
+  id: string;
+  name: string;
+  avatar_emoji: string;
+  title: string;
+  monthly_xp: number;
+  monthly_questions: number;
+  monthly_correct: number;
+  monthly_time: number;
+  monthly_games: number;
+  monthly_accuracy: number | null;
+  monthly_avg_speed: number | null;
+  total_xp: number; // lifetime accumulated (NOT reset)
+}
+
+// yearMonth format: 'YYYY-MM' e.g. '2026-04'
+export async function adminGetMonthlyLeaderboard(yearMonth: string): Promise<MonthlyLeaderboardRow[]> {
+  if (IS_MOCK_MODE) return mockStorage.adminGetMonthlyLeaderboard(yearMonth);
+
+  const startDate = `${yearMonth}-01`;
+  const [y, m] = yearMonth.split('-').map(Number);
+  const nextY = m === 12 ? y + 1 : y;
+  const nextM = m === 12 ? 1 : m + 1;
+  const endDate = `${nextY}-${String(nextM).padStart(2, '0')}-01`;
+
+  // Fetch all students (so we know names/avatars/total_xp)
+  const { data: students } = await supabase
+    .from('students')
+    .select('id, name, avatar_emoji, title, total_xp');
+
+  // Fetch all sessions in this month
+  const { data: sessions } = await supabase
+    .from('game_sessions')
+    .select('student_id, xp_earned, questions_count, correct_count, duration_seconds')
+    .gte('played_at', startDate)
+    .lt('played_at', endDate);
+
+  const studentMap = new Map<string, MonthlyLeaderboardRow>();
+  (students || []).forEach((s: { id: string; name: string; avatar_emoji: string; title: string; total_xp: number }) => {
+    studentMap.set(s.id, {
+      id: s.id,
+      name: s.name,
+      avatar_emoji: s.avatar_emoji,
+      title: s.title,
+      total_xp: s.total_xp,
+      monthly_xp: 0,
+      monthly_questions: 0,
+      monthly_correct: 0,
+      monthly_time: 0,
+      monthly_games: 0,
+      monthly_accuracy: null,
+      monthly_avg_speed: null,
+    });
+  });
+
+  (sessions || []).forEach((sess: { student_id: string; xp_earned: number; questions_count: number; correct_count: number; duration_seconds: number }) => {
+    const row = studentMap.get(sess.student_id);
+    if (!row) return;
+    row.monthly_xp += sess.xp_earned || 0;
+    row.monthly_questions += sess.questions_count || 0;
+    row.monthly_correct += sess.correct_count || 0;
+    row.monthly_time += sess.duration_seconds || 0;
+    row.monthly_games += 1;
+  });
+
+  const result = Array.from(studentMap.values())
+    .filter((r) => r.monthly_xp > 0)
+    .map((r) => ({
+      ...r,
+      monthly_accuracy: r.monthly_questions > 0
+        ? Math.round((r.monthly_correct / r.monthly_questions) * 1000) / 10
+        : null,
+      monthly_avg_speed: r.monthly_questions > 0
+        ? Math.round((r.monthly_time / r.monthly_questions) * 10) / 10
+        : null,
+    }))
+    .sort((a, b) => {
+      if (b.monthly_xp !== a.monthly_xp) return b.monthly_xp - a.monthly_xp;
+      return a.monthly_time - b.monthly_time;
+    });
+
+  return result;
+}

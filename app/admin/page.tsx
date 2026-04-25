@@ -12,7 +12,9 @@ import {
   adminGetYearLabels,
   adminGetStudentVocabStats,
   adminGetStudentRecentSessions,
+  adminGetMonthlyLeaderboard,
   type VocabStat,
+  type MonthlyLeaderboardRow,
 } from '@/lib/supabase';
 import { getRank, levelFromXP, formatDuration } from '@/lib/gameLogic';
 import { VOCAB } from '@/lib/questionGenerator';
@@ -55,6 +57,15 @@ export default function AdminPage() {
     correct_count: number; duration_seconds: number; played_at: string;
   }>>([]);
   const [detailLoading, setDetailLoading] = useState(false);
+
+  // Monthly leaderboard modal
+  const [showMonthly, setShowMonthly] = useState(false);
+  const [monthlyData, setMonthlyData] = useState<MonthlyLeaderboardRow[]>([]);
+  const [monthlyLoading, setMonthlyLoading] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState(() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  });
 
   // Check saved auth
   useEffect(() => {
@@ -139,6 +150,56 @@ export default function AdminPage() {
     setSelectedYear(label);
     const hist = await adminGetYearHistory(label);
     setHistoryData(hist);
+  }
+
+  async function openMonthly(month?: string) {
+    setShowMonthly(true);
+    const m = month || selectedMonth;
+    setSelectedMonth(m);
+    setMonthlyLoading(true);
+    try {
+      const data = await adminGetMonthlyLeaderboard(m);
+      setMonthlyData(data);
+    } finally {
+      setMonthlyLoading(false);
+    }
+  }
+
+  async function changeMonth(month: string) {
+    setSelectedMonth(month);
+    setMonthlyLoading(true);
+    try {
+      const data = await adminGetMonthlyLeaderboard(month);
+      setMonthlyData(data);
+    } finally {
+      setMonthlyLoading(false);
+    }
+  }
+
+  function exportMonthlyCSV() {
+    const headers = ['Rank', 'Name', 'Monthly XP', 'Games', 'Questions', 'Correct', 'Accuracy %', 'Avg Speed (s)', 'Total Time (s)', 'Lifetime Total XP'];
+    const rows = monthlyData.map((s, idx) => [
+      idx + 1,
+      s.name,
+      s.monthly_xp,
+      s.monthly_games,
+      s.monthly_questions,
+      s.monthly_correct,
+      s.monthly_accuracy ?? '',
+      s.monthly_avg_speed ?? '',
+      s.monthly_time,
+      s.total_xp,
+    ]);
+    const csv = [headers, ...rows]
+      .map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `monthly-leaderboard-${selectedMonth}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   async function openStudentDetail(s: AdminStudentRow) {
@@ -326,6 +387,12 @@ export default function AdminPage() {
           className="bg-green-500 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-green-600"
         >
           📥 Export CSV
+        </button>
+        <button
+          onClick={() => openMonthly()}
+          className="bg-purple-500 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-purple-600"
+        >
+          📊 Monthly Rewards
         </button>
         <button
           onClick={openHistory}
@@ -553,6 +620,20 @@ export default function AdminPage() {
             sessions={detailSessions}
             loading={detailLoading}
             onClose={() => setDetailStudent(null)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Monthly Rewards Modal */}
+      <AnimatePresence>
+        {showMonthly && (
+          <MonthlyRewardsModal
+            month={selectedMonth}
+            data={monthlyData}
+            loading={monthlyLoading}
+            onChangeMonth={changeMonth}
+            onExport={exportMonthlyCSV}
+            onClose={() => setShowMonthly(false)}
           />
         )}
       </AnimatePresence>
@@ -888,5 +969,184 @@ function MiniStat({ label, value, icon }: { label: string; value: string; icon: 
       <div className="text-xs text-gray-600">{icon} {label}</div>
       <div className="font-black text-pink-900 text-sm">{value}</div>
     </div>
+  );
+}
+
+// ============ Monthly Rewards Modal ============
+function MonthlyRewardsModal({
+  month,
+  data,
+  loading,
+  onChangeMonth,
+  onExport,
+  onClose,
+}: {
+  month: string;
+  data: MonthlyLeaderboardRow[];
+  loading: boolean;
+  onChangeMonth: (m: string) => void;
+  onExport: () => void;
+  onClose: () => void;
+}) {
+  // Generate last 24 months as options
+  const monthOptions: { value: string; label: string }[] = [];
+  const now = new Date();
+  for (let i = 0; i < 24; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const label = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+    monthOptions.push({ value, label });
+  }
+
+  // Stats
+  const totalXP = data.reduce((sum, s) => sum + s.monthly_xp, 0);
+  const totalGames = data.reduce((sum, s) => sum + s.monthly_games, 0);
+  const totalQuestions = data.reduce((sum, s) => sum + s.monthly_questions, 0);
+  const top10 = data.slice(0, 10);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, y: 20 }}
+        animate={{ scale: 1, y: 0 }}
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-3xl p-6 max-w-4xl w-full max-h-[90vh] overflow-auto"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between mb-4 pb-3 border-b border-pink-100">
+          <div>
+            <h2 className="text-2xl font-black text-gray-800">📊 Monthly Rewards Leaderboard</h2>
+            <p className="text-xs text-gray-500 mt-1">
+              View any month&apos;s ranking · Lifetime totals stay intact (not reset)
+            </p>
+          </div>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-700 text-2xl">✕</button>
+        </div>
+
+        {/* Month selector + actions */}
+        <div className="flex flex-wrap gap-2 items-center mb-4">
+          <label className="text-sm font-bold text-gray-700">Select month:</label>
+          <select
+            value={month}
+            onChange={(e) => onChangeMonth(e.target.value)}
+            disabled={loading}
+            className="px-3 py-2 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none text-sm bg-white"
+          >
+            {monthOptions.map(o => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
+          <button
+            onClick={onExport}
+            disabled={loading || data.length === 0}
+            className="bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded-xl text-sm font-bold disabled:opacity-50 ml-auto"
+          >
+            📥 Export CSV
+          </button>
+        </div>
+
+        {/* Summary */}
+        <div className="grid grid-cols-3 gap-2 mb-4">
+          <div className="bg-purple-50 rounded-xl p-3 text-center">
+            <div className="text-xs text-gray-600">👥 Active Students</div>
+            <div className="font-black text-purple-700 text-lg">{data.length}</div>
+          </div>
+          <div className="bg-purple-50 rounded-xl p-3 text-center">
+            <div className="text-xs text-gray-600">🎮 Total Games</div>
+            <div className="font-black text-purple-700 text-lg">{totalGames.toLocaleString()}</div>
+          </div>
+          <div className="bg-purple-50 rounded-xl p-3 text-center">
+            <div className="text-xs text-gray-600">✨ Total XP Earned</div>
+            <div className="font-black text-purple-700 text-lg">{totalXP.toLocaleString()}</div>
+          </div>
+        </div>
+
+        {data.length > 0 && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-sm text-amber-800">
+            🏆 <b>Top 10 highlighted</b> — give them rewards! Total questions answered this month: <b>{totalQuestions.toLocaleString()}</b>
+          </div>
+        )}
+
+        {/* Leaderboard */}
+        {loading ? (
+          <div className="text-center py-12 text-gray-400">Loading...</div>
+        ) : data.length === 0 ? (
+          <div className="bg-gray-50 rounded-2xl p-12 text-center text-gray-400">
+            <div className="text-5xl mb-3">📭</div>
+            <div className="font-bold">No activity in {monthOptions.find(o => o.value === month)?.label}</div>
+            <div className="text-sm mt-1">No students played this month</div>
+          </div>
+        ) : (
+          <div className="space-y-1.5">
+            {data.map((s, idx) => {
+              const inTop10 = idx < 10;
+              const rankBadge = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+              const bgClass = idx === 0 ? 'bg-gradient-to-r from-yellow-100 to-amber-100 border-2 border-yellow-400'
+                : idx === 1 ? 'bg-gradient-to-r from-gray-100 to-slate-100 border-2 border-gray-300'
+                : idx === 2 ? 'bg-gradient-to-r from-orange-100 to-amber-100 border-2 border-orange-300'
+                : inTop10 ? 'bg-purple-50 border border-purple-200'
+                : 'bg-white border border-gray-200';
+              return (
+                <div key={s.id} className={`rounded-xl p-3 ${bgClass}`}>
+                  <div className="flex items-center gap-3">
+                    <div className={`w-12 text-center font-black text-lg ${idx < 3 ? '' : inTop10 ? 'text-purple-700' : 'text-gray-500'}`}>
+                      {rankBadge}
+                    </div>
+                    <div className="text-2xl">{s.avatar_emoji}</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold text-gray-800 truncate">{s.name}</div>
+                      <div className="text-xs text-gray-500 truncate">{s.title}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-black text-purple-700 text-lg leading-tight">{s.monthly_xp.toLocaleString()}</div>
+                      <div className="text-xs text-gray-400">monthly XP</div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-5 gap-1 mt-2 pt-2 border-t border-purple-100 text-xs text-center">
+                    <div>
+                      <div className="text-gray-500">Games</div>
+                      <div className="font-bold text-gray-700">{s.monthly_games}</div>
+                    </div>
+                    <div>
+                      <div className="text-gray-500">Q&apos;s</div>
+                      <div className="font-bold text-gray-700">{s.monthly_questions}</div>
+                    </div>
+                    <div>
+                      <div className="text-gray-500">Correct</div>
+                      <div className="font-bold text-gray-700">{s.monthly_correct}</div>
+                    </div>
+                    <div>
+                      <div className="text-gray-500">Acc%</div>
+                      <div className={`font-bold ${
+                        (s.monthly_accuracy ?? 0) >= 80 ? 'text-green-600' :
+                        (s.monthly_accuracy ?? 0) >= 60 ? 'text-amber-600' :
+                        'text-red-600'
+                      }`}>
+                        {s.monthly_accuracy !== null ? `${s.monthly_accuracy}%` : '-'}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-gray-500">Avg/Q</div>
+                      <div className="font-bold text-gray-700">
+                        {s.monthly_avg_speed !== null ? `${s.monthly_avg_speed}s` : '-'}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-1 text-xs text-gray-400 text-right">
+                    Lifetime total: {s.total_xp.toLocaleString()} XP
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </motion.div>
+    </motion.div>
   );
 }
